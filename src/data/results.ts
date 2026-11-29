@@ -125,7 +125,7 @@ export const results: Result[] = [
     title: "BRIDDZ 2026",
     category: "U-15",
     result: "優勝",
-    description: "U-15部門で優勝。",
+    description: "U-15部門で優勝。HakoDutch初の優勝となりました。",
     featured: true,
   },
   {
