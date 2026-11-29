@@ -25,18 +25,9 @@ export const results: Result[] = [
     date: "2025-11-15",
     title: "BRIDDZ 2025",
     category: "U-15",
-    result: "優勝",
+    result: "初の函館大会",
     description: "3名トーナメント出場。",
     featured: true,
-  },
-  {
-    id: "2026-freely-iburi-beginner",
-    date: "2026-05-17",
-    title: "freely 2026 IBURI ROUND",
-    category: "ビギナー",
-    result: "準優勝",
-    description: "ビギナー部門で準優勝を獲得。",
-    featured: false,
   },
   {
     id: "2026-freely-iburi-beginner",
@@ -182,4 +173,13 @@ export const results: Result[] = [
   description: "初めて生徒だけで挑戦したパフォーマンス大会で3位入賞。",
   featured: false,
 },
+  {
+    id: "2025-freely-iburi-challenge",
+    date: "2025-05-18",
+    title: "freely 2025 IBURI ROUND",
+    category: "チャレンジ",
+    result: "大会初出場",
+    description: "歴1ヶ月で4名が出場。全員初勝利を達成し、1名はトーナメント出場しました。",
+    featured: false,
+  },
 ];
