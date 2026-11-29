@@ -1,19 +1,16 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
 ---
 
 <Layout title="TEAM | HAKODUTCH">
   <main>
-    <section class="bg-[#111111] text-white pt-40 pb-24 px-6 md:px-12">
-      <div class="container">
-        <p class="text-blue-400 font-bold tracking-[0.25em] text-sm">WE ARE HAKODUTCH.</p>
-        <h1 class="text-6xl md:text-9xl font-black mt-6 leading-none">
-          TEAM<span class="text-blue-500">.</span>
-        </h1>
-        <p class="mt-8 text-lg md:text-2xl">個性が集まり、チームになる。</p>
-      </div>
-    </section>
-
+    <PageHero
+  eyebrow="WE ARE HAKODUTCH."
+  title="TEAM"
+  description="個性が集まり、チームになる。"
+  />
+  
     <section class="section container">
       <div class="grid md:grid-cols-3 gap-6">
                 <article class="border border-gray-200 p-8 md:p-10 min-h-64">

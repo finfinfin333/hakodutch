@@ -1,36 +1,126 @@
+
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import { lessons } from "../data/lessons";
 ---
 
 <Layout title="LESSON | HAKODUTCH">
   <main>
-    <section class="bg-[#111111] text-white pt-40 pb-24 px-6 md:px-12">
-      <div class="container">
-        <p class="text-blue-400 font-bold tracking-[0.25em] text-sm">LEARN. PLAY. PROGRESS.</p>
-        <h1 class="text-6xl md:text-9xl font-black mt-6 leading-none">
-          LESSON<span class="text-blue-500">.</span>
-        </h1>
-        <p class="mt-8 text-lg md:text-2xl">初めてから、その先へ。</p>
-      </div>
-    </section>
+    <PageHero
+      eyebrow="LEARN. PLAY. PROGRESS."
+      title="LESSON"
+      description="初めてから、その先へ。"
+    />
 
-    <section class="section container">
-      <div class="grid md:grid-cols-3 gap-6">
-                <article class="border border-gray-200 p-8 md:p-10 min-h-64">
-          <p class="text-blue-600 text-sm font-bold tracking-widest">01</p>
-          <h2 class="text-2xl md:text-3xl font-black mt-6">BEGINNER</h2>
-          <p class="text-gray-500 mt-4">コンテンツ準備中</p>
-        </article>
-        <article class="border border-gray-200 p-8 md:p-10 min-h-64">
-          <p class="text-blue-600 text-sm font-bold tracking-widest">02</p>
-          <h2 class="text-2xl md:text-3xl font-black mt-6">INTERMEDIATE</h2>
-          <p class="text-gray-500 mt-4">コンテンツ準備中</p>
-        </article>
-        <article class="border border-gray-200 p-8 md:p-10 min-h-64">
-          <p class="text-blue-600 text-sm font-bold tracking-widest">03</p>
-          <h2 class="text-2xl md:text-3xl font-black mt-6">ADVANCED</h2>
-          <p class="text-gray-500 mt-4">コンテンツ準備中</p>
-        </article>
+    <section class="section">
+      <div class="container">
+        <div class="mb-16">
+          <p class="text-sm font-bold tracking-[0.25em] text-blue-600">
+            WEEKLY SCHEDULE
+          </p>
+          <h2 class="mt-3 text-4xl md:text-6xl font-black">
+            LESSON SCHEDULE
+          </h2>
+          <p class="mt-5 text-gray-600">
+            曜日ごとのレッスン情報をご確認いただけます。
+          </p>
+        </div>
+
+        <div class="space-y-24">
+          {lessons.map((day) => (
+            <section class="border-t border-gray-300 pt-8">
+              <div class="flex flex-wrap items-baseline gap-4 mb-8">
+                <h3 class="text-3xl md:text-5xl font-black">
+                  {day.day}
+                </h3>
+                <span class="text-gray-500 font-bold">
+                  {day.dayJa}
+                </span>
+              </div>
+
+              <div class="mb-8">
+                <h4 class="text-xl md:text-2xl font-bold">
+                  {day.location}
+                </h4>
+
+                {day.note && (
+                  <p class="mt-2 text-sm font-bold text-blue-600">
+                    {day.note}
+                  </p>
+                )}
+
+                <p class="mt-3 text-sm text-gray-600">
+                  {day.address}
+                </p>
+
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(day.address)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex mt-3 text-sm font-bold text-blue-600 underline underline-offset-4"
+                >
+                  Googleマップで開く ↗
+                </a>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {day.classes.map((lesson, index) => (
+                  <article class="group border border-gray-200 overflow-hidden bg-white">
+                    {lesson.image && (
+                      <div class="overflow-hidden bg-gray-100">
+                        <img
+                          src={lesson.image}
+                          alt={lesson.name}
+                          class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105"
+                          loading="lazy"
+                        />
+                      </div>
+                    )}
+
+                    <div class="p-6">
+                      <p class="text-xs font-bold tracking-[0.2em] text-blue-600">
+                        CLASS {String(index + 1).padStart(2, "0")}
+                      </p>
+
+                      <h5 class="mt-3 text-2xl font-black">
+                        {lesson.name}
+                      </h5>
+
+                      <p class="mt-3 text-lg font-bold tabular-nums">
+                        {lesson.time}
+                      </p>
+
+                      {lesson.target && (
+                        <p class="mt-3 text-sm text-gray-500">
+                          対象：{lesson.target}
+                        </p>
+                      )}
+
+                      {lesson.description && (
+                        <p class="mt-4 text-sm leading-relaxed text-gray-600">
+                          {lesson.description}
+                        </p>
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </div>
+
+              <div class="mt-10 overflow-hidden rounded-xl border border-gray-200">
+                <iframe
+                  src={`https://maps.google.com/maps?q=${encodeURIComponent(day.address)}&output=embed`}
+                  width="100%"
+                  height="300"
+                  style="border:0;"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  title={`${day.location}の地図`}
+                ></iframe>
+              </div>
+            </section>
+          ))}
+        </div>
       </div>
     </section>
   </main>

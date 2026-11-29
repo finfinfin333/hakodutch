@@ -1,20 +1,36 @@
 
 @import "tailwindcss";
 
-/* HAKODUTCH DESIGN SYSTEM */
+/* =========================================
+   HAKODUTCH DESIGN SYSTEM
+========================================= */
 
 :root {
+  /* COLORS */
   --color-black: #111111;
   --color-white: #ffffff;
   --color-blue: #2563eb;
   --color-gray: #a3a3a3;
   --color-light: #f5f5f5;
+  --color-dark-gray: #222222;
 
+  /* TYPOGRAPHY */
   --font-main: Arial, "Noto Sans JP", sans-serif;
 
+  /* LAYOUT */
   --content-width: 1440px;
   --page-padding: clamp(20px, 5vw, 80px);
+
+  /* SPACING */
+  --section-space: clamp(80px, 12vw, 160px);
+
+  /* MOTION */
+  --transition-base: 0.3s ease;
 }
+
+/* =========================================
+   RESET / BASE
+========================================= */
 
 * {
   box-sizing: border-box;
@@ -22,6 +38,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 body {
@@ -30,6 +47,7 @@ body {
   color: var(--color-black);
   font-family: var(--font-main);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 img {
@@ -44,7 +62,17 @@ a {
 
 button {
   font: inherit;
+  cursor: pointer;
 }
+
+::selection {
+  background: var(--color-blue);
+  color: var(--color-white);
+}
+
+/* =========================================
+   GLOBAL LAYOUT
+========================================= */
 
 .container {
   width: min(100% - var(--page-padding) * 2, var(--content-width));
@@ -52,10 +80,46 @@ button {
 }
 
 .section {
-  padding-block: clamp(72px, 10vw, 150px);
+  padding-block: var(--section-space);
 }
 
-::selection {
-  background: var(--color-blue);
-  color: var(--color-white);
+/* =========================================
+   TYPOGRAPHY
+========================================= */
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}
+
+/* =========================================
+   INTERACTION
+========================================= */
+
+a,
+button {
+  transition: color var(--transition-base),
+              background-color var(--transition-base),
+              border-color var(--transition-base),
+              opacity var(--transition-base);
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

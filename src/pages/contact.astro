@@ -1,37 +1,231 @@
+
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
 ---
 
 <Layout title="CONTACT | HAKODUTCH">
   <main>
-    <section class="bg-[#111111] text-white pt-40 pb-24 px-6 md:px-12">
-      <div class="container">
-        <p class="text-blue-400 font-bold tracking-[0.25em] text-sm">LET'S CONNECT.</p>
-        <h1 class="text-6xl md:text-9xl font-black mt-6 leading-none">
-          CONTACT<span class="text-blue-500">.</span>
-        </h1>
-        <p class="mt-8 text-lg md:text-2xl">新しい一歩を、一緒に。</p>
-      </div>
-    </section>
+    <PageHero
+      eyebrow="LET'S CONNECT."
+      title="CONTACT"
+      description="新しい一歩を、一緒に。"
+    />
 
-    <section class="section container">
-      <div class="grid md:grid-cols-3 gap-6">
-                <article class="border border-gray-200 p-8 md:p-10 min-h-64">
-          <p class="text-blue-600 text-sm font-bold tracking-widest">01</p>
-          <h2 class="text-2xl md:text-3xl font-black mt-6">LESSON</h2>
-          <p class="text-gray-500 mt-4">コンテンツ準備中</p>
-        </article>
-        <article class="border border-gray-200 p-8 md:p-10 min-h-64">
-          <p class="text-blue-600 text-sm font-bold tracking-widest">02</p>
-          <h2 class="text-2xl md:text-3xl font-black mt-6">EVENT</h2>
-          <p class="text-gray-500 mt-4">コンテンツ準備中</p>
-        </article>
-        <article class="border border-gray-200 p-8 md:p-10 min-h-64">
-          <p class="text-blue-600 text-sm font-bold tracking-widest">03</p>
-          <h2 class="text-2xl md:text-3xl font-black mt-6">CONTACT</h2>
-          <p class="text-gray-500 mt-4">コンテンツ準備中</p>
-        </article>
+    <section class="section">
+      <div class="container max-w-3xl">
+        <div class="mb-12">
+          <p class="text-sm font-bold tracking-[0.25em] text-blue-600">
+            GET IN TOUCH
+          </p>
+          <h2 class="mt-3 text-4xl md:text-5xl font-black">
+            お問い合わせ
+          </h2>
+          <p class="mt-5 leading-relaxed text-gray-600">
+            体験レッスン・入会・イベントなど、
+            お気軽にお問い合わせください。
+          </p>
+        </div>
+
+        <form
+          id="contact-form"
+          action="https://formsubmit.co/ajax/hakodutch@gmail.com"
+          method="POST"
+          class="space-y-7"
+        >
+          <input
+            type="hidden"
+            name="_subject"
+            value="【HakoDutch】ホームページからのお問い合わせ"
+          />
+
+          <input
+            type="hidden"
+            name="_template"
+            value="table"
+          />
+
+          <!-- スパム対策 -->
+          <div class="hidden" aria-hidden="true">
+            <label>
+              この欄は入力しないでください
+              <input
+                type="text"
+                name="_honey"
+                tabindex="-1"
+                autocomplete="off"
+              />
+            </label>
+          </div>
+
+          <div>
+            <label for="name" class="block font-bold mb-2">
+              お名前 <span class="text-red-500">必須</span>
+            </label>
+            <input
+              id="name"
+              type="text"
+              name="お名前"
+              required
+              autocomplete="name"
+              placeholder="例：山田 太郎"
+              class="w-full border border-gray-300 px-4 py-4 focus:outline-none focus:border-blue-600"
+            />
+          </div>
+
+          <div>
+            <label for="email" class="block font-bold mb-2">
+              メールアドレス <span class="text-red-500">必須</span>
+            </label>
+            <input
+              id="email"
+              type="email"
+              name="email"
+              required
+              autocomplete="email"
+              placeholder="example@email.com"
+              class="w-full border border-gray-300 px-4 py-4 focus:outline-none focus:border-blue-600"
+            />
+          </div>
+
+          <div>
+            <label for="phone" class="block font-bold mb-2">
+              電話番号 <span class="text-gray-400 text-sm">任意</span>
+            </label>
+            <input
+              id="phone"
+              type="tel"
+              name="電話番号"
+              autocomplete="tel"
+              placeholder="090-0000-0000"
+              class="w-full border border-gray-300 px-4 py-4 focus:outline-none focus:border-blue-600"
+            />
+          </div>
+
+          <div>
+            <label for="category" class="block font-bold mb-2">
+              お問い合わせ種別 <span class="text-red-500">必須</span>
+            </label>
+            <select
+              id="category"
+              name="お問い合わせ種別"
+              required
+              class="w-full border border-gray-300 px-4 py-4 bg-white focus:outline-none focus:border-blue-600"
+            >
+              <option value="">選択してください</option>
+              <option value="体験レッスンについて">体験レッスンについて</option>
+              <option value="入会について">入会について</option>
+              <option value="レッスンについて">レッスンについて</option>
+              <option value="イベントについて">イベントについて</option>
+              <option value="出演・依頼について">出演・依頼について</option>
+              <option value="その他">その他</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="message" class="block font-bold mb-2">
+              お問い合わせ内容 <span class="text-red-500">必須</span>
+            </label>
+            <textarea
+              id="message"
+              name="お問い合わせ内容"
+              required
+              rows="6"
+              placeholder="お問い合わせ内容をご入力ください。"
+              class="w-full border border-gray-300 px-4 py-4 focus:outline-none focus:border-blue-600 resize-y"
+            ></textarea>
+          </div>
+
+          <p class="text-xs text-gray-500 leading-relaxed">
+            ご入力いただいた個人情報は、お問い合わせへの回答および連絡の目的で使用します。
+          </p>
+
+          <button
+            id="submit-button"
+            type="submit"
+            class="w-full bg-black text-white font-bold py-5 hover:bg-blue-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            SEND MESSAGE →
+          </button>
+        </form>
+
+        <!-- 送信結果 -->
+        <div
+          id="form-status"
+          class="hidden mt-8 p-8 text-center border border-gray-200"
+          role="status"
+          aria-live="polite"
+        ></div>
       </div>
     </section>
   </main>
+
+  <script>
+    const form = document.querySelector<HTMLFormElement>("#contact-form");
+    const button = document.querySelector<HTMLButtonElement>("#submit-button");
+    const status = document.querySelector<HTMLDivElement>("#form-status");
+
+    form?.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (!form || !button || !status) return;
+
+      button.disabled = true;
+      button.textContent = "SENDING...";
+
+      status.classList.add("hidden");
+      status.textContent = "";
+
+      try {
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData.entries());
+
+        const response = await fetch(form.action, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+          },
+          body: JSON.stringify(data),
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || String(result.success) !== "true") {
+          throw new Error(
+            result.message || "送信に失敗しました。"
+          );
+        }
+
+        form.reset();
+        form.classList.add("hidden");
+
+        status.classList.remove("hidden");
+        status.innerHTML = `
+          <p class="text-blue-600 font-bold tracking-widest text-sm">
+            THANK YOU!
+          </p>
+          <h3 class="text-2xl md:text-3xl font-black mt-4">
+            お問い合わせありがとうございます。
+          </h3>
+          <p class="mt-5 text-gray-600 leading-relaxed">
+            メッセージを正常に受け付けました。<br />
+            内容を確認のうえ、担当者よりご連絡いたします。
+          </p>
+          <p class="mt-4 text-sm text-gray-500">
+            今しばらくお待ちください。
+          </p>
+        `;
+      } catch (error) {
+        status.classList.remove("hidden");
+        status.textContent =
+          error instanceof Error
+            ? error.message
+            : "送信に失敗しました。時間をおいて再度お試しください。";
+
+        button.disabled = false;
+        button.textContent = "SEND MESSAGE →";
+      }
+    });
+  </script>
 </Layout>

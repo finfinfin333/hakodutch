@@ -1,0 +1,43 @@
+
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  description?: string;
+  variant?: "dark" | "blue";
+}
+
+const {
+  eyebrow,
+  title,
+  description,
+  variant = "dark"
+} = Astro.props;
+---
+
+<section class:list={[
+  "relative overflow-hidden pt-40 pb-24 px-6 md:px-12",
+  variant === "dark" ? "bg-[#111111] text-white" : "bg-blue-600 text-white"
+]}>
+  <div class="absolute right-[-10%] top-[-20%] w-[50vw] h-[50vw] rounded-full border border-white/10 pointer-events-none"></div>
+
+  <div class="absolute right-[5%] bottom-[-30%] w-[30vw] h-[30vw] rounded-full border border-white/10 pointer-events-none"></div>
+
+  <div class="container relative z-10">
+    <p class="text-blue-300 font-bold tracking-[0.25em] text-xs md:text-sm">
+      {eyebrow}
+    </p>
+
+    <h1 class="text-6xl md:text-9xl font-black mt-6 leading-[0.9] tracking-tight text-balance">
+      {title}<span class="text-blue-400">.</span>
+    </h1>
+
+    {description && (
+      <p class="mt-8 text-lg md:text-2xl leading-relaxed max-w-3xl">
+        {description}
+      </p>
+    )}
+  </div>
+
+  <div class="absolute bottom-0 left-0 w-full h-2 bg-white/20"></div>
+</section>

@@ -1,26 +1,16 @@
 
 ---
 import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
 ---
 
 <Layout title="ABOUT | HAKODUTCH">
   <main>
-    <!-- PAGE HERO -->
-    <section class="bg-[#111111] text-white pt-40 pb-24 px-6 md:px-12">
-      <div class="container">
-        <p class="text-blue-400 text-sm font-bold tracking-[0.25em]">
-          ABOUT US
-        </p>
-
-        <h1 class="text-6xl md:text-9xl font-black mt-6 leading-none">
-          ABOUT<span class="text-blue-500">.</span>
-        </h1>
-
-        <p class="mt-8 text-lg md:text-2xl">
-          函館から、ダブルダッチの新しい可能性へ。
-        </p>
-      </div>
-    </section>
+    <PageHero
+  eyebrow="ABOUT US"
+  title="ABOUT"
+  description="函館から、ダブルダッチの新しい可能性へ。"
+  />
 
     <!-- INTRO -->
     <section class="section container">

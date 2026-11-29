@@ -1,0 +1,41 @@
+
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  description?: string;
+  light?: boolean;
+}
+
+const {
+  eyebrow,
+  title,
+  description,
+  light = false
+} = Astro.props;
+---
+
+<div class="mb-12 md:mb-20">
+  <p class:list={[
+    "text-xs md:text-sm font-bold tracking-[0.25em]",
+    light ? "text-blue-400" : "text-blue-600"
+  ]}>
+    {eyebrow}
+  </p>
+
+  <h2 class:list={[
+    "mt-5 text-4xl md:text-7xl font-black tracking-tight leading-tight text-balance",
+    light ? "text-white" : "text-[#111111]"
+  ]}>
+    {title}
+  </h2>
+
+  {description && (
+    <p class:list={[
+      "mt-6 max-w-2xl leading-loose",
+      light ? "text-white/60" : "text-gray-500"
+    ]}>
+      {description}
+    </p>
+  )}
+</div>

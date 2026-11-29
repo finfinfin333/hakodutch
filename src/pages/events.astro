@@ -1,36 +1,84 @@
+
 ---
 import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import { events } from '../data/events';
 ---
 
 <Layout title="EVENTS | HAKODUTCH">
   <main>
-    <section class="bg-[#111111] text-white pt-40 pb-24 px-6 md:px-12">
-      <div class="container">
-        <p class="text-blue-400 font-bold tracking-[0.25em] text-sm">BEYOND THE ROPE.</p>
-        <h1 class="text-6xl md:text-9xl font-black mt-6 leading-none">
-          EVENTS<span class="text-blue-500">.</span>
-        </h1>
-        <p class="mt-8 text-lg md:text-2xl">ダブルダッチと出会う、楽しむ、挑戦する。</p>
-      </div>
-    </section>
+    <PageHero
+      eyebrow="BEYOND THE ROPE."
+      title="EVENTS"
+      description="ダブルダッチと出会う、楽しむ、挑戦する。"
+    />
 
     <section class="section container">
-      <div class="grid md:grid-cols-3 gap-6">
-                <article class="border border-gray-200 p-8 md:p-10 min-h-64">
-          <p class="text-blue-600 text-sm font-bold tracking-widest">01</p>
-          <h2 class="text-2xl md:text-3xl font-black mt-6">EVENTS</h2>
-          <p class="text-gray-500 mt-4">コンテンツ準備中</p>
-        </article>
-        <article class="border border-gray-200 p-8 md:p-10 min-h-64">
-          <p class="text-blue-600 text-sm font-bold tracking-widest">02</p>
-          <h2 class="text-2xl md:text-3xl font-black mt-6">WORKSHOPS</h2>
-          <p class="text-gray-500 mt-4">コンテンツ準備中</p>
-        </article>
-        <article class="border border-gray-200 p-8 md:p-10 min-h-64">
-          <p class="text-blue-600 text-sm font-bold tracking-widest">03</p>
-          <h2 class="text-2xl md:text-3xl font-black mt-6">PERFORMANCES</h2>
-          <p class="text-gray-500 mt-4">コンテンツ準備中</p>
-        </article>
+      <div class="mb-12">
+        <p class="text-blue-600 font-bold tracking-widest text-sm">
+          HAKODUTCH ACTIVITIES
+        </p>
+        <h2 class="text-3xl md:text-5xl font-black mt-3">
+          EVENTS & ACTIVITIES
+        </h2>
+        <p class="text-gray-500 mt-4">
+          大会・イベント・ワークショップなどの活動情報。
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {[...events]
+          .sort((a, b) => b.date.localeCompare(a.date))
+          .map((item) => (          
+            <article class="border border-gray-200 p-8">
+            <p class="text-blue-600 text-sm font-bold tracking-widest">
+              {item.date}
+            </p>
+                        {item.image && (
+              <img
+              　src={item.image}
+              　alt={item.title}
+              　class="w-full aspect-video object-cover mt-6"
+              　loading="lazy"
+              />
+            )}
+
+            <div class="mt-6">
+              <p class="text-sm text-gray-500 font-bold">
+                {item.category}
+              </p>
+
+              <h3 class="text-2xl font-black mt-2">
+                {item.title}
+              </h3>
+
+              <p class="text-gray-600 mt-4">
+                {item.location}
+              </p>
+
+              <p class="text-gray-500 mt-3 leading-relaxed">
+                {item.description}
+              </p>
+            </div>
+
+            <div class="mt-6 flex items-center justify-between">
+              <span class:list={[
+                "text-xs font-bold tracking-widest",
+                item.status === "upcoming"
+                  ? "text-blue-600"
+                  : "text-gray-400"
+              ]}>
+                {item.status === "upcoming" ? "UPCOMING" : "COMPLETED"}
+              </span>
+
+              {item.featured && (
+                <span class="text-blue-600 text-xs font-bold tracking-widest">
+                  FEATURED
+                </span>
+              )}
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   </main>
