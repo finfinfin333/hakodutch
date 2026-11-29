@@ -4,80 +4,439 @@ import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 ---
 
-<Layout title="ABOUT | HAKODUTCH">
+<Layout title="ABOUT | HakoDutch">
   <main>
-    <PageHero
-  eyebrow="ABOUT US"
-  title="ABOUT"
-  description="函館から、ダブルダッチの新しい可能性へ。"
-  />
 
-    <!-- INTRO -->
-    <section class="section container">
-      <p class="text-blue-600 font-bold tracking-widest text-sm">
-        WHO WE ARE
+    <PageHero
+      eyebrow="ABOUT US"
+      title="ABOUT"
+      description="函館から、ダブルダッチの新しい可能性へ。"
+      image="/images/abouts-hero.jpg"
+    />
+
+
+<!-- OUR STORY / INTRO -->
+<section class="section container">
+  <div class="grid gap-10 md:grid-cols-2 md:items-center">
+
+    <div>
+      <p class="text-sm font-black tracking-[0.25em] text-blue-600">
+        OUR STORY
       </p>
 
-      <h2 class="text-4xl md:text-6xl font-black mt-6 leading-tight">
-        2本のロープから、<br />
-        新しい文化を。
+      <h2 class="mt-6 text-4xl font-black leading-tight md:text-6xl">
+        STARTED IN<br />
+        HAKODATE.
       </h2>
 
-      <div class="max-w-2xl ml-auto mt-12">
-        <p class="text-gray-600 leading-loose">
-          HakoDutchは、函館を拠点に活動するダブルダッチスクール。
-          ダブルダッチの楽しさ、可能性、表現する面白さを
-          地域に広げることを目指しています。
+      <p class="mt-6 text-2xl font-black leading-relaxed">
+        函館にダブルダッチの選択肢を。
+      </p>
+
+      <p class="mt-5 leading-loose text-gray-600">
+        HakoDutchは、2025年4月に開講した函館初のダブルダッチスクールです。
+        開講前、函館にはダブルダッチの文化もプレイヤーも0人。
+        直接知るキッカケも、習える場所もありませんでした。
+      </p>
+
+      <p class="mt-5 leading-loose text-gray-600">
+        函館を出なくても楽しみ、続けることのできる環境をつくりたい。
+        習い事の選択肢にダブルダッチを。そんな想いからスタートしました。
+      </p>
+    </div>
+
+    <div class="rounded-3xl bg-[#fff4c2] p-8 md:p-10">
+      <p class="text-sm font-black tracking-widest text-gray-700">
+        THE BEGINNING
+      </p>
+
+      <p class="mt-5 text-7xl font-black text-gray-900">
+        2025<span class="text-blue-600">.</span>04
+      </p>
+
+      <div class="mt-8 border-t border-yellow-300 pt-6">
+        <p class="font-bold text-gray-900">
+          函館のダブルダッチプレイヤー
         </p>
+        <p class="mt-2 text-5xl font-black text-blue-600">
+          0人
+        </p>
+        <p class="mt-4 font-bold text-gray-900">
+          ここから新しい文化づくりがスタート！
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+    <!-- DOUBLE DUTCH -->
+    <section class="section bg-[#f2f8ff]">
+      <div class="container">
+
+        <div class="flex flex-wrap items-end justify-between gap-5">
+          <div>
+            <p class="text-sm font-black tracking-[0.25em] text-blue-600">
+              WHAT IS DOUBLE DUTCH?
+            </p>
+
+            <h2 class="mt-4 text-4xl font-black md:text-6xl">
+              LET'S JUMP!
+            </h2>
+          </div>
+        </div>
+
+        <p class="mt-8 max-w-3xl leading-loose text-gray-600">
+          ダンスやアクロバット、ステップなどを組み合わせ、
+          好きな音楽、好きな服装で自由に表現します。<br />
+          仲間と息を合わせることも大切な魅力のひとつです。
+        </p>
+
+        <div class="mt-12 grid gap-5 md:grid-cols-3">
+
+          <div class="rounded-3xl bg-white p-7 shadow-sm">
+            <span class="text-4xl">01</span>
+            <h3 class="mt-5 text-2xl font-black">JUMP</h3>
+            <p class="mt-3 leading-loose text-gray-600">
+              ジャンプができればスタートできる！
+              初めてでも少しずつチャレンジできます。
+            </p>
+          </div>
+
+          <div class="rounded-3xl bg-white p-7 shadow-sm">
+            <span class="text-4xl">02</span>
+            <h3 class="mt-5 text-2xl font-black">EXPRESS</h3>
+            <p class="mt-3 leading-loose text-gray-600">
+              ダンスや技を組み合わせて、自分だけのスタイルを見つけよう！
+            </p>
+          </div>
+
+          <div class="rounded-3xl bg-white p-7 shadow-sm">
+            <span class="text-4xl">03</span>
+            <h3 class="mt-5 text-2xl font-black">TOGETHER</h3>
+            <p class="mt-3 leading-loose text-gray-600">
+              仲間と協力して、一緒に技を成功させる楽しさ！
+            </p>
+          </div>
+
+        </div>
+
+        <div class="mt-8 rounded-3xl bg-blue-600 p-8 text-white md:flex md:items-center md:justify-between md:p-10">
+          <div>
+            <p class="text-sm font-bold tracking-widest text-blue-100">
+              ANYWHERE, ANYTIME.
+            </p>
+            <h3 class="mt-3 text-2xl font-black md:text-3xl">
+              ロープがあれば、どこでもできる。さあ、ダブルダッチを始めよう！
+            </h3>
+          </div>
+        </div>
+
       </div>
     </section>
 
-    <!-- MISSION -->
-    <section class="bg-[#f5f5f5] section">
+    <!-- NOW -->
+    <section class="section bg-[#f2f8ff]">
       <div class="container">
-        <p class="text-blue-600 font-bold tracking-widest text-sm">
-          OUR MISSION
+
+        <p class="text-sm font-black tracking-[0.25em] text-blue-600">
+          HAKODUTCH NOW
         </p>
 
-        <div class="grid md:grid-cols-3 gap-8 mt-12">
-          <div>
-            <h3 class="text-3xl font-black">CREATE.</h3>
-            <p class="mt-4 text-gray-600 leading-loose">
-              自分だけの表現を生み出す。
+        <h2 class="mt-4 text-4xl font-black md:text-6xl">
+          GROWING TOGETHER.
+        </h2>
+
+        <p class="mt-6 max-w-3xl leading-loose text-gray-600">
+          未就学児から中学生までが在籍。<br />
+          一人ひとりの目標や個性に合わせて、楽しむことから本格的な挑戦までサポートしています。
+        </p>
+
+        <div class="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
+
+          <div class="rounded-2xl bg-white p-6">
+            <p class="text-4xl font-black text-blue-600">20<span class="text-2xl">+</span></p>
+            <p class="mt-2 text-sm font-bold text-gray-900">所属メンバー</p>
+          </div>
+
+          <div class="rounded-2xl bg-white p-6">
+            <p class="text-4xl font-black text-blue-600">1</p>
+            <p class="mt-2 text-sm font-bold text-gray-900">優勝</p>
+          </div>
+
+          <div class="rounded-2xl bg-white p-6">
+            <p class="text-4xl font-black text-blue-600">6</p>
+            <p class="mt-2 text-sm font-bold text-gray-900">準優勝</p>
+          </div>
+
+          <div class="rounded-2xl bg-white p-6">
+            <p class="text-4xl font-black text-blue-600">4</p>
+            <p class="mt-2 text-sm font-bold text-gray-900">3位入賞</p>
+          </div>
+
+        </div>
+
+        <div class="mt-8 rounded-3xl bg-white p-7 md:p-10">
+
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p class="text-sm font-bold tracking-widest text-blue-600">
+                TEAM HI!JEX
+              </p>
+              <h3 class="mt-3 text-3xl font-black">
+                小学生チームも挑戦中！
+              </h3>
+            </div>
+
+            <p class="rounded-full bg-yellow-100 px-5 py-2 text-sm font-black text-yellow-800">
+              北海道 U-15 準優勝
             </p>
           </div>
 
+          <p class="mt-5 leading-loose text-gray-600">
+            ダブルダッチ歴1年半で北海道のU-15大会に出場し「準優勝」。
+            小学2年生〜5年生のチームが、小学生としては最上位となる成績を収めました。
+          </p>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- BEYOND LESSON -->
+    <section class="section container">
+
+      <p class="text-sm font-black tracking-[0.25em] text-blue-600">
+        BEYOND THE LESSON
+      </p>
+
+      <h2 class="mt-4 text-4xl font-black md:text-6xl">
+        MORE FUN,<br />
+        MORE CHALLENGE.
+      </h2>
+
+      <p class="mt-7 leading-loose text-gray-600">
+        レッスンだけでなく、大会の開催や特別レッスンにも取り組んでいます。<br />
+        これまでに世界チャンピオンを4度函館に招き、
+        子どもたちが世界レベルに触れる機会をつくってきました。
+      </p>
+
+      <div class="mt-10 grid gap-5 md:grid-cols-2">
+
+        <div class="rounded-3xl bg-[#fff4c2] p-8">
+          <p class="text-sm font-black tracking-widest text-gray-700">
+            EVENT
+          </p>
+          <h3 class="mt-4 text-3xl font-black">
+            BRIDDZ
+          </h3>
+          <p class="mt-4 leading-loose text-gray-700">
+            初となる北日本バトルを函館にて開催。
+            道内各地や東北から50名以上のプレイヤーが集まりました。
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-blue-600 p-8 text-white">
+          <p class="text-sm font-black tracking-widest text-blue-100">
+            PROJECT
+          </p>
+          <h3 class="mt-4 text-3xl font-black">
+            NEXT STAGE.
+          </h3>
+          <p class="mt-4 leading-loose text-blue-50">
+            世界チャンピオン、日本チャンピオンなどトップのプレイヤーの方々が来函。
+            函館でも世界レベルを体感できる空間を作っています。
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- INSTRUCTOR -->
+    <section class="section container">
+
+      <div class="text-center">
+        <p class="text-sm font-black tracking-[0.25em] text-blue-600">
+          INSTRUCTOR
+        </p>
+
+        <h2 class="mt-6 text-4xl font-black md:text-6xl">
+          MEET THE<br class="md:hidden" /> INSTRUCTOR.
+        </h2>
+
+        <p class="mt-6 leading-loose text-gray-600">
+          HakoDutchを支える講師をご紹介します。
+        </p>
+      </div>
+
+      <div class="mx-auto mt-16 grid max-w-5xl items-start gap-12 md:grid-cols-2 md:gap-16">
+
+        <!-- 講師写真 -->
+        <div class="md:sticky md:top-24">
+          <img
+            src="/images/instructor.jpg"
+            alt="HakoDutch 講師"
+            class="mx-auto aspect-square w-full max-w-md rounded-2xl object-cover"
+            loading="lazy"
+          />
+
+          <div class="mt-8 text-center">
+            <p class="text-sm font-bold tracking-widest text-blue-600">
+              HEAD INSTRUCTOR
+            </p>
+
+            <h3 class="mt-3 text-3xl font-black md:text-4xl">
+              藤澤 直人
+            </h3>
+
+            <p class="mt-3 font-bold text-gray-500">
+              HakoDutch代表
+            </p>
+          </div>
+        </div>
+
+        <!-- プロフィール -->
+        <div>
+
           <div>
-            <h3 class="text-3xl font-black">MOVE.</h3>
-            <p class="mt-4 text-gray-600 leading-loose">
-              身体を動かす楽しさと可能性を追求する。
+            <h4 class="text-sm font-black tracking-widest text-blue-600">
+              PROFILE
+            </h4>
+
+            <h3 class="mt-5 text-2xl font-black">
+              函館から、全国へ。
+            </h3>
+
+            <p class="mt-5 leading-loose text-gray-600">
+              函館市出身。湯川小学校、戸倉中学校、
+              市立函館高等学校を卒業。
+            </p>
+
+            <p class="mt-4 leading-loose text-gray-600">
+              ダブルダッチとフリースタイルフットボールの
+              2つのカルチャーを軸に、競技・パフォーマンス・
+              大会運営など幅広く活動。
             </p>
           </div>
 
-          <div>
-            <h3 class="text-3xl font-black">CONNECT.</h3>
-            <p class="mt-4 text-gray-600 leading-loose">
-              ロープを通じて人と人をつなぐ。
-            </p>
+          <div class="mt-12 border-t border-gray-200 pt-8">
+            <h4 class="text-sm font-black tracking-widest text-blue-600">
+              CAREER
+            </h4>
+
+            <h3 class="mt-5 text-2xl font-black">
+              主な経歴
+            </h3>
+
+            <ul class="mt-6 space-y-5 leading-loose text-gray-600">
+              <li>
+                <p class="font-bold text-gray-900">
+                  Double Dutch Delight North 2024
+                </p>
+                <p>一般部門 優勝</p>
+              </li>
+
+              <li>
+                <p class="font-bold text-gray-900">
+                  跳龍門 北海道Round 2024
+                </p>
+                <p>OPEN部門 優勝</p>
+              </li>
+
+              <li>
+                <p class="font-bold text-gray-900">
+                  freely 2024・2025 IBURI ROUND
+                </p>
+                <p>Judge</p>
+              </li>
+
+              <li>
+                <p class="font-bold text-gray-900">
+                  ぽてと杯 vol.9
+                </p>
+                <p>Guest Show 出演</p>
+              </li>
+            </ul>
           </div>
+
+          <div class="mt-12 border-t border-gray-200 pt-8">
+            <h4 class="text-sm font-black tracking-widest text-blue-600">
+              EVENT ORGANIZER
+            </h4>
+
+            <h3 class="mt-5 text-2xl font-black">
+              大会主催
+            </h3>
+
+            <ul class="mt-6 space-y-5 leading-loose text-gray-600">
+              <li>
+                <p class="font-bold text-gray-900">
+                  Double Dutch 1 on 1 Battle
+                </p>
+                <p>「BRIDDZ」主催</p>
+              </li>
+
+              <li>
+                <p class="font-bold text-gray-900">
+                  freely 2026 HAKODATE ROUND
+                </p>
+                <p>主催</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-12 border-t border-gray-200 pt-8">
+            <h4 class="text-sm font-black tracking-widest text-blue-600">
+              OTHER ACTIVITIES
+            </h4>
+
+            <h3 class="mt-5 text-2xl font-black">
+              その他の活動
+            </h3>
+
+            <ul class="mt-6 space-y-5 leading-loose text-gray-600">
+              <li>
+                <p class="font-bold text-gray-900">
+                  一般社団法人 北海道ジャンプロープ連合
+                </p>
+                <p>理事</p>
+              </li>
+
+              <li>
+                <p class="font-bold text-gray-900">
+                  高等学校教諭一種免許状
+                </p>
+                <p>取得</p>
+              </li>
+
+              <li>
+                <p class="font-bold text-gray-900">
+                  函館アーバンスポーツ協会
+                </p>
+                <p>所属</p>
+              </li>
+
+              <li>
+                <p class="font-bold text-gray-900">
+                  Fリーグ ハーフタイム
+                </p>
+                <p>Guest Show「HAVE A BALL」出演</p>
+              </li>
+
+              <li>
+                <p class="font-bold text-gray-900">
+                  FreestyleFootball Battle「PUSH vol.4」
+                </p>
+                <p>主催（北海道では7年ぶりの大会）</p>
+              </li>
+            </ul>
+          </div>
+
         </div>
       </div>
     </section>
 
-    <!-- AREA -->
-    <section class="section container">
-      <p class="text-blue-600 font-bold tracking-widest text-sm">
-        BASE
-      </p>
-
-      <h2 class="text-4xl md:text-6xl font-black mt-6">
-        HAKODATE,<br />HOKKAIDO.
-      </h2>
-
-      <p class="mt-8 text-gray-600 leading-loose max-w-xl">
-        函館からダブルダッチの文化を広げ、
-        地域から全国、そして世界へ。
-      </p>
-    </section>
   </main>
 </Layout>

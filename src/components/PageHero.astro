@@ -5,20 +5,28 @@ interface Props {
   title: string;
   description?: string;
   variant?: "dark" | "blue";
+  image?: string;
 }
 
 const {
   eyebrow,
   title,
   description,
-  variant = "dark"
+  variant = "dark",
+  image
 } = Astro.props;
 ---
 
-<section class:list={[
-  "relative overflow-hidden pt-40 pb-24 px-6 md:px-12",
-  variant === "dark" ? "bg-[#111111] text-white" : "bg-blue-600 text-white"
-]}>
+<section
+  class:list={[
+    "relative overflow-hidden pt-40 pb-24 px-6 md:px-12",
+    variant === "dark" ? "bg-[#111111] text-white" : "bg-blue-600 text-white"
+  ]}
+  style={image
+    ? `background-image: linear-gradient(90deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 100%), url('${image}'); background-size: cover; background-position: center;`
+    : undefined
+  }
+>
   <div class="absolute right-[-10%] top-[-20%] w-[50vw] h-[50vw] rounded-full border border-white/10 pointer-events-none"></div>
 
   <div class="absolute right-[5%] bottom-[-30%] w-[30vw] h-[30vw] rounded-full border border-white/10 pointer-events-none"></div>

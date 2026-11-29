@@ -11,6 +11,7 @@ import { lessons } from "../data/lessons";
       eyebrow="LEARN. PLAY. PROGRESS."
       title="LESSON"
       description="初めてから、その先へ。"
+      image="/images/lesson-hero.jpg"
     />
 
     <section class="section">
@@ -19,7 +20,7 @@ import { lessons } from "../data/lessons";
           <p class="text-sm font-bold tracking-[0.25em] text-blue-600">
             WEEKLY SCHEDULE
           </p>
-          <h2 class="mt-3 text-4xl md:text-6xl font-black">
+          <h2 class="mt-3 text-4xl font-black md:text-6xl">
             LESSON SCHEDULE
           </h2>
           <p class="mt-5 text-gray-600">
@@ -27,30 +28,35 @@ import { lessons } from "../data/lessons";
           </p>
         </div>
 
-        <div class="space-y-24">
+        <!-- VENUE CARDS -->
+        <div class="grid gap-8 lg:grid-cols-2">
           {lessons.map((day) => (
-            <section class="border-t border-gray-300 pt-8">
-              <div class="flex flex-wrap items-baseline gap-4 mb-8">
-                <h3 class="text-3xl md:text-5xl font-black">
-                  {day.day}
-                </h3>
-                <span class="text-gray-500 font-bold">
-                  {day.dayJa}
-                </span>
-              </div>
+            <article class="overflow-hidden rounded-3xl border-2 border-blue-100 bg-white shadow-[0_8px_0_#dbeafe]">
+              <div class="p-6 md:p-8">
 
-              <div class="mb-8">
-                <h4 class="text-xl md:text-2xl font-bold">
+                <!-- DAY -->
+                <div class="flex flex-wrap items-center gap-3">
+                  <span class="rounded-lg bg-blue-600 px-4 py-2 text-xs font-black tracking-widest text-white">
+                    {day.day}
+                  </span>
+
+                  <span class="font-bold text-blue-600">
+                    {day.dayJa}
+                  </span>
+
+                  {day.note && (
+                    <span class="rounded-full bg-yellow-100 px-3 py-1.5 text-xs font-bold text-yellow-800">
+                      ★ {day.note}
+                    </span>
+                  )}
+                </div>
+
+                <!-- LOCATION -->
+                <h3 class="mt-5 text-2xl font-black text-gray-900 md:text-3xl">
                   {day.location}
-                </h4>
+                </h3>
 
-                {day.note && (
-                  <p class="mt-2 text-sm font-bold text-blue-600">
-                    {day.note}
-                  </p>
-                )}
-
-                <p class="mt-3 text-sm text-gray-600">
+                <p class="mt-3 text-sm leading-6 text-gray-500">
                   {day.address}
                 </p>
 
@@ -58,70 +64,204 @@ import { lessons } from "../data/lessons";
                   href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(day.address)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex mt-3 text-sm font-bold text-blue-600 underline underline-offset-4"
+                  class="mt-4 inline-flex rounded-full bg-blue-50 px-5 py-3 text-sm font-bold text-blue-700 transition hover:bg-blue-600 hover:text-white"
                 >
-                  Googleマップで開く ↗
+                  Googleマップで見る ↗
                 </a>
-              </div>
 
-              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {day.classes.map((lesson, index) => (
-                  <article class="group border border-gray-200 overflow-hidden bg-white">
-                    {lesson.image && (
-                      <div class="overflow-hidden bg-gray-100">
-                        <img
-                          src={lesson.image}
-                          alt={lesson.name}
-                          class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105"
-                          loading="lazy"
-                        />
+                                <!-- CLASSES -->
+                <div class="mt-8">
+                  <div class="mb-5 flex items-center justify-between">
+                    <h4 class="text-xl font-black text-gray-900">
+                      LESSON CLASS
+                    </h4>
+
+                    <span class="text-xs font-bold tracking-widest text-blue-400">
+                      {day.classes.length} CLASSES
+                    </span>
+                  </div>
+
+                  <div class="space-y-3">
+                    {day.classes.map((lesson) => (
+                      <div class="flex flex-col justify-between gap-2 rounded-xl bg-[#f2f8ff] p-5 sm:flex-row sm:items-center">
+                        <div class="flex flex-wrap items-center gap-3">
+                          <span class="text-lg font-black text-gray-900">
+                            {lesson.name}
+                          </span>
+
+                          {lesson.target && (
+                            <span class="rounded-full bg-blue-100 px-3 py-1 text-xs font-bold text-blue-700">
+                              {lesson.target}
+                            </span>
+                          )}
+                        </div>
+
+                        <span class="font-black tabular-nums text-blue-600">
+                          {lesson.time}
+                        </span>
                       </div>
-                    )}
+                    ))}
+                  </div>
+                </div>
 
-                    <div class="p-6">
-                      <p class="text-xs font-bold tracking-[0.2em] text-blue-600">
-                        CLASS {String(index + 1).padStart(2, "0")}
-                      </p>
+                <!-- VENUE PHOTO SLIDER -->
+                {day.images.length > 0 && (
+                  <div
+                    class="lesson-photo-slider mt-6"
+                    data-photo-slider
+                  >
+                    <div class="mb-3 flex justify-end gap-2">
+                      <button
+                        type="button"
+                        data-prev
+                        aria-label="前の写真"
+                        class="flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 text-lg font-bold text-gray-700 transition hover:bg-blue-600 hover:text-white"
+                      >
+                        ←
+                      </button>
 
-                      <h5 class="mt-3 text-2xl font-black">
-                        {lesson.name}
-                      </h5>
-
-                      <p class="mt-3 text-lg font-bold tabular-nums">
-                        {lesson.time}
-                      </p>
-
-                      {lesson.target && (
-                        <p class="mt-3 text-sm text-gray-500">
-                          対象：{lesson.target}
-                        </p>
-                      )}
-
-                      {lesson.description && (
-                        <p class="mt-4 text-sm leading-relaxed text-gray-600">
-                          {lesson.description}
-                        </p>
-                      )}
+                      <button
+                        type="button"
+                        data-next
+                        aria-label="次の写真"
+                        class="flex h-9 w-9 items-center justify-center rounded-full bg-blue-600 text-lg font-bold text-white transition hover:bg-blue-700"
+                      >
+                        →
+                      </button>
                     </div>
-                  </article>
-                ))}
-              </div>
 
-              <div class="mt-10 overflow-hidden rounded-xl border border-gray-200">
-                <iframe
-                  src={`https://maps.google.com/maps?q=${encodeURIComponent(day.address)}&output=embed`}
-                  width="100%"
-                  height="300"
-                  style="border:0;"
-                  loading="lazy"
-                  referrerpolicy="no-referrer-when-downgrade"
-                  title={`${day.location}の地図`}
-                ></iframe>
+                    <div class="photo-track flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-smooth">
+                      {day.images.map((image, index) => (
+                        <div class="photo-slide w-full flex-none snap-center overflow-hidden rounded-xl bg-gray-100">
+                          <img
+                            src={image}
+                            alt={`${day.location}のレッスン写真 ${index + 1}`}
+                            class="h-52 w-full object-cover md:h-64"
+                            loading="lazy"
+                          />
+                        </div>
+                      ))}
+                    </div>
+
+                    <p class="mt-2 text-center text-[10px] font-bold tracking-widest text-gray-400">
+                      ← SWIPE TO VIEW →
+                    </p>
+                  </div>
+                )}
+
+                <!-- MAP -->
+                <div class="mt-6 overflow-hidden rounded-2xl border border-gray-200">
+                  <iframe
+                    src={`https://maps.google.com/maps?q=${encodeURIComponent(day.address)}&output=embed`}
+                    width="100%"
+                    height="220"
+                    style="border:0;"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title={`${day.location}の地図`}
+                  ></iframe>
+                </div>
+
               </div>
-            </section>
+            </article>
           ))}
         </div>
       </div>
     </section>
   </main>
 </Layout>
+
+<style>
+  .photo-track {
+    scrollbar-width: none;
+  }
+
+  .photo-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .photo-slide {
+    scroll-snap-align: center;
+  }
+</style>
+
+<script>
+  const sliders = document.querySelectorAll<HTMLElement>(
+    "[data-photo-slider]"
+  );
+
+  sliders.forEach((slider) => {
+    const track = slider.querySelector<HTMLElement>(".photo-track");
+    const prev = slider.querySelector<HTMLButtonElement>("[data-prev]");
+    const next = slider.querySelector<HTMLButtonElement>("[data-next]");
+
+    if (!track) return;
+
+    const slides = track.querySelectorAll(".photo-slide");
+
+    // 写真が1枚だけなら操作ボタンと自動スライドは不要
+    if (slides.length <= 1) {
+      prev?.classList.add("hidden");
+      next?.classList.add("hidden");
+      return;
+    }
+
+    const getStep = () => {
+      const slide = track.querySelector<HTMLElement>(".photo-slide");
+      return slide ? slide.offsetWidth + 12 : track.clientWidth;
+    };
+
+    const moveNext = () => {
+      const atEnd =
+        track.scrollLeft + track.clientWidth >= track.scrollWidth - 10;
+
+      track.scrollTo({
+        left: atEnd ? 0 : track.scrollLeft + getStep(),
+        behavior: "smooth",
+      });
+    };
+
+    prev?.addEventListener("click", () => {
+      const atStart = track.scrollLeft <= 10;
+
+      track.scrollTo({
+        left: atStart
+          ? track.scrollWidth
+          : track.scrollLeft - getStep(),
+        behavior: "smooth",
+      });
+    });
+
+    next?.addEventListener("click", moveNext);
+
+    let paused = false;
+
+    window.setInterval(() => {
+      if (!paused) moveNext();
+    }, 5000);
+
+    slider.addEventListener("mouseenter", () => {
+      paused = true;
+    });
+
+    slider.addEventListener("mouseleave", () => {
+      paused = false;
+    });
+
+    slider.addEventListener(
+      "touchstart",
+      () => {
+        paused = true;
+      },
+      { passive: true }
+    );
+
+    slider.addEventListener(
+      "touchend",
+      () => {
+        paused = false;
+      },
+      { passive: true }
+    );
+  });
+</script>

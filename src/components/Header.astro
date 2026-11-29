@@ -1,52 +1,118 @@
 
----
----
+<header class="absolute top-0 left-0 z-30 flex w-full items-center justify-between px-6 py-6 text-white md:px-12">
 
-<header class="absolute top-0 left-0 z-30 w-full flex items-center justify-between px-6 py-6 md:px-12 text-white">
-  <a href="/" class="text-2xl font-black tracking-tight">
-    HAKODUTCH<span class="text-blue-500">.</span>
+  <!-- 左側：HakoDutchテキスト -->
+  <a href="/" class="relative z-40 flex items-center">
+    <span class="text-2xl font-black tracking-tight">
+      HakoDutch
+    </span>
   </a>
 
-  <nav class="hidden md:flex items-center gap-8 text-sm font-bold tracking-wider">
-    <a href="/about">ABOUT</a>
-    <a href="/lesson">LESSON</a>
-    <a href="/team">TEAM</a>
-    <a href="/achievements">RESULTS</a>
-    <a href="/events">EVENTS</a>
-    <a href="/contact">CONTACT</a>
-  </nav>
+  <!-- PCメニュー -->
+  <div class="hidden items-center gap-8 md:flex">
+<nav class="flex items-center gap-8 text-sm font-bold tracking-wider">
+  <a href="/">HOME</a>
+  <a href="/about">ABOUT</a>
+  <a href="/lesson">LESSON</a>
+  <a href="/achievements">RESULTS</a>
+  <a href="/events">EVENTS</a>
+  <a href="/contact">CONTACT</a>
+</nav>
 
+    <!-- Instagram -->
+    <a
+      href="https://www.instagram.com/hakodate_doubledutch?utm_source=ig_web_button_share_sheet&evlk=ZDNlZDc0MzIxNw=="
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Instagram"
+      class="transition hover:scale-110 hover:opacity-70"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="h-6 w-6"
+      >
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="18" cy="6" r="1" fill="currentColor" stroke="none" />
+      </svg>
+    </a>
+  </div>
+
+  <!-- スマホメニューボタン -->
   <button
     id="menu-button"
-    class="md:hidden text-sm font-bold tracking-widest"
+    class="relative z-40 text-sm font-bold tracking-widest md:hidden"
     aria-label="メニューを開く"
     aria-expanded="false"
   >
     MENU +
   </button>
 
-  <nav
-    id="mobile-menu"
-    class="hidden absolute top-0 left-0 w-full min-h-screen bg-[#111111] pt-28 px-8 flex-col gap-6 text-2xl font-black"
-  >
-    <a href="/about">ABOUT</a>
-    <a href="/lesson">LESSON</a>
-    <a href="/team">TEAM</a>
-    <a href="/achievements">RESULTS</a>
-    <a href="/events">EVENTS</a>
-    <a href="/contact">CONTACT</a>
+  <!-- スマホメニュー -->
+<nav
+  id="mobile-menu"
+  class="absolute left-0 top-0 hidden min-h-screen w-full flex-col gap-6 bg-[#111111] px-8 pt-28 text-2xl font-black"
+>
+  <a href="/">HOME</a>
+  <a href="/about">ABOUT</a>
+  <a href="/lesson">LESSON</a>
+  <a href="/achievements">RESULTS</a>
+  <a href="/events">EVENTS</a>
+  <a href="/contact">CONTACT</a>
+
+    <!-- スマホ版Instagram -->
+    <a
+      href="https://www.instagram.com/hakodate_doubledutch?utm_source=ig_web_button_share_sheet&evlk=ZDNlZDc0MzIxNw=="
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Instagram"
+      class="mt-4 inline-flex w-fit items-center gap-3 text-base"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="h-7 w-7"
+      >
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="18" cy="6" r="1" fill="currentColor" stroke="none" />
+      </svg>
+      INSTAGRAM
+    </a>
   </nav>
+
+  <!-- 右側：大きなロゴ -->
+  <div class="absolute right-6 top-24 z-20 md:right-12 md:top-28">
+    <img
+      src="/images/hakodutch-logo.png"
+      alt="HakoDutch"
+      class="h-auto w-40 brightness-0 invert md:w-64"
+    />
+  </div>
+
 </header>
 
 <script>
-  const menuButton = document.querySelector('#menu-button');
-  const mobileMenu = document.querySelector('#mobile-menu');
+  const menuButton = document.querySelector<HTMLButtonElement>('#menu-button');
+  const mobileMenu = document.querySelector<HTMLElement>('#mobile-menu');
 
   menuButton?.addEventListener('click', () => {
     const isOpen = !mobileMenu?.classList.contains('hidden');
 
     mobileMenu?.classList.toggle('hidden');
     mobileMenu?.classList.toggle('flex');
+
     menuButton.setAttribute('aria-expanded', String(!isOpen));
     menuButton.textContent = isOpen ? 'MENU +' : 'CLOSE ×';
   });
@@ -55,8 +121,12 @@
     link.addEventListener('click', () => {
       mobileMenu.classList.add('hidden');
       mobileMenu.classList.remove('flex');
+
       menuButton?.setAttribute('aria-expanded', 'false');
-      if (menuButton) menuButton.textContent = 'MENU +';
+
+      if (menuButton) {
+        menuButton.textContent = 'MENU +';
+      }
     });
   });
 </script>
