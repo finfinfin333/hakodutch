@@ -1,4 +1,3 @@
-
 import { readdirSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -11,21 +10,19 @@ import { fileURLToPath } from "node:url";
  * public/images/lessons/thursday/
  */
 
-// 曜日ごとのフォルダから写真を自動取得
 const getLessonImages = (day: string): string[] => {
   const folder = fileURLToPath(
     new URL(`../../public/images/lessons/${day}/`, import.meta.url)
   );
 
-  // フォルダが存在しない場合は空配列を返す
   if (!existsSync(folder)) {
     return [];
   }
 
-  return readdirSync(folder)
-    .filter((file) => /\.(jpe?g|png|webp|gif|avif)$/i.test(file))
-    .sort((a, b) => a.localeCompare(b))
-    .map((file) => `/images/lessons/${day}/${file}`);
+  return readdirSync(folder, { encoding: "utf8" })
+    .filter((file: string) => /\.(jpe?g|png|webp|gif|avif)$/i.test(file))
+    .sort((a: string, b: string) => a.localeCompare(b))
+    .map((file: string) => `/images/lessons/${day}/${file}`);
 };
 
 // 火曜日・木曜日の写真を取得
