@@ -1,5 +1,5 @@
 
-export interface Achievement {
+export interface Result {
   id: string;
   date: string;
   title: string;
@@ -10,7 +10,7 @@ export interface Achievement {
   featured: boolean;
 }
 
-export const achievements: Achievement[] = [
+export const results: Result[] = [
   {
     id: "2025-freely-ishikari-beginner",
     date: "2025-07-20",

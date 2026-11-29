@@ -2,16 +2,16 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
-import { achievements } from '../data/achievements';
+import { results } from '../data/results';
 ---
 
-<Layout title="ACHIEVEMENTS | HAKODUTCH">
+<Layout title="RESULTS | HAKODUTCH">
   <main>
     <PageHero
       eyebrow="PROGRESS IN ACTION."
-      title="ACHIEVEMENTS"
+      title="RESULTS"
       description="挑戦の記録。"
-      image="/images/achievements-hero.jpg"
+      image="/images/results-hero.jpg"
     />
 
     <section class="section container">
@@ -28,7 +28,7 @@ import { achievements } from '../data/achievements';
       </div>
 
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {[...achievements]
+      {[...results]
         .sort((a, b) => b.date.localeCompare(a.date))
         .map((item) => (
               <article class="border border-gray-200 p-8">
@@ -65,7 +65,7 @@ import { achievements } from '../data/achievements';
 
             {item.featured && (
               <p class="text-blue-600 text-xs font-bold tracking-widest mt-6">
-                FEATURED ACHIEVEMENT
+                FEATURED RESULT
               </p>
             )}
           </article>
