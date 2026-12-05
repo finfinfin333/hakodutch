@@ -118,7 +118,7 @@ export const events: Event[] = [
     title: "映梨那 WS",
     category: "DOUBLE DUTCH WORKSHOP",
     location: "北海道函館市",
-    description: "チーム・個人の両方で世界チャンピオンの実績を持つ「映梨那」によるワークショップ。HIPHOPをベースにJAZZやSOULを融合したダンスを持ち味とし、ダンサー・俳優・振付師・アーティストとして幅広く活躍。",
+    description: "チーム・個人の両方で世界チャンピオンの実績を持つ「映梨那」によるワークショップ。",
     status: "completed",
     featured: false,
     instagramUrl: 'https://www.instagram.com/p/Dfw97gwmaRm/?utm_source=ig_web_copy_link&avpt=MzRlODBiNWFlZA==',
