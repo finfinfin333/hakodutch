@@ -2,7 +2,34 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
+import InstagramEmbed from '../components/InstagramEmbed.astro';
 import { results } from '../data/results';
+
+const getResultCategory = (title: string) => {
+  const name = title.toLowerCase();
+
+  if (name.includes('freely')) return 'freely';
+  if (name.includes('briddz')) return 'BRIDDZ';
+  if (name.includes('ぽてと杯')) return 'ぽてと杯';
+  if (name.includes('double dutch delight')) return 'DELIGHT';
+
+  return 'その他';
+};
+
+const sortedResults = [...results].sort((a, b) =>
+  b.date.localeCompare(a.date)
+);
+
+const years = [...new Set(results.map(item => item.date.slice(0, 4)))]
+  .sort((a, b) => b.localeCompare(a));
+
+const categories = [
+  'freely',
+  'BRIDDZ',
+  'ぽてと杯',
+  'DELIGHT',
+  'その他',
+];
 ---
 
 <Layout title="RESULTS | HAKODUTCH">
@@ -15,62 +42,239 @@ import { results } from '../data/results';
     />
 
     <section class="section container">
+
       <div class="mb-12">
-        <p class="text-blue-600 font-bold tracking-widest text-sm">
+        <p class="text-sm font-bold tracking-widest text-blue-600">
           OUR RECORDS
         </p>
-        <h2 class="text-3xl md:text-5xl font-black mt-3">
+        <h2 class="mt-3 text-3xl font-black md:text-5xl">
           COMPETITION RESULTS
         </h2>
-        <p class="text-gray-500 mt-4">
-          HakoDutchの大会出場・競技実績。
+        <p class="mt-4 text-gray-500">
+          HakoDutchの大会出場・競技実績。一つひとつの挑戦の記録です。
         </p>
       </div>
 
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {[...results]
-        .sort((a, b) => b.date.localeCompare(a.date))
-        .map((item) => (
-              <article class="border border-gray-200 p-8">
-            <p class="text-blue-600 text-sm font-bold tracking-widest">
-              {item.date}
-            </p>
-            {item.image && (
-              <img
-              　src={item.image}
-              　alt={item.title}
-              　class="w-full aspect-video object-cover mt-6"
-              　loading="lazy"
-              />
-            )}
+      <!-- SEARCH & FILTER -->
+      <div class="mb-10 rounded-3xl bg-[#f2f8ff] p-6 md:p-8">
 
+        <div class="mb-7">
+          <label
+            for="result-search"
+            class="mb-3 block text-sm font-black text-gray-900"
+          >
+            KEYWORD SEARCH
+          </label>
+          <input
+            id="result-search"
+            type="search"
+            placeholder="大会名・結果・開催地などで検索"
+            class="w-full rounded-xl border border-blue-100 bg-white px-5 py-4 text-sm text-gray-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+          />
+        </div>
 
-            <div class="mt-6">
-              <p class="text-sm text-gray-500 font-bold">
-                {item.category}
-              </p>
+        <div class="mb-7">
+          <p class="mb-3 text-sm font-black text-gray-900">YEAR / 年別</p>
+          <div class="flex flex-wrap gap-2" id="result-years">
+            <button
+              type="button"
+              data-year="all"
+              aria-pressed="true"
+              class="filter-button rounded-full bg-blue-600 px-5 py-2 text-sm font-bold !text-white"
+            >
+              ALL
+            </button>
 
-              <h3 class="text-2xl font-black mt-2">
-                {item.title}
-              </h3>
+            {years.map(year => (
+              <button
+                type="button"
+                data-year={year}
+                aria-pressed="false"
+                class="filter-button rounded-full bg-white px-5 py-2 text-sm font-bold text-gray-700 transition hover:bg-blue-100"
+              >
+                {year}
+              </button>
+            ))}
+          </div>
+        </div>
 
-              <p class="text-lg font-bold mt-4">
-                {item.result}
-              </p>
+        <div>
+          <p class="mb-3 text-sm font-black text-gray-900">CATEGORY / 大会別</p>
+          <div class="flex flex-wrap gap-2" id="result-categories">
+            <button
+              type="button"
+              data-category="all"
+              aria-pressed="true"
+              class="filter-button rounded-full bg-blue-600 px-5 py-2 text-sm font-bold !text-white"
+            >
+              ALL
+            </button>
 
-              <p class="text-gray-500 mt-3 leading-relaxed">
-                {item.description}
-              </p>
-            </div>
+            {categories.map(category => (
+              <button
+                type="button"
+                data-category={category}
+                aria-pressed="false"
+                class="filter-button rounded-full bg-white px-5 py-2 text-sm font-bold text-gray-700 transition hover:bg-blue-100"
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+        </div>
 
-            {item.featured && (
-              <p class="text-blue-600 text-xs font-bold tracking-widest mt-6">
-                FEATURED RESULT
-              </p>
-            )}
-          </article>
-        ))}
       </div>
+
+      <!-- COUNT -->
+      <div class="mb-6 flex items-center justify-between">
+        <p class="text-sm font-bold text-gray-500">RESULTS</p>
+        <p class="text-sm font-bold text-blue-600">
+          <span id="result-count">{results.length}</span> RECORDS
+        </p>
+      </div>
+
+      <!-- RESULT CARDS -->
+      <div id="result-list" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+        {sortedResults.map(item => {
+          const year = item.date.slice(0, 4);
+          const category = getResultCategory(item.title);
+
+          return (
+            <article
+              data-year={year}
+              data-category={category}
+              data-search={`${item.title} ${item.category} ${item.result} ${item.description} ${year} ${category}`}
+              class="result-card flex flex-col border border-gray-200 bg-white p-7 transition duration-300 hover:-translate-y-1 hover:shadow-lg md:p-8"
+            >
+
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="text-sm font-bold tracking-wider text-blue-600">
+                  {item.date}
+                </p>
+                <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">
+                  {category}
+                </span>
+              </div>
+
+              <div class="mt-6 flex-1">
+                <p class="text-sm font-bold text-gray-500">
+                  {item.category}
+                </p>
+
+                <h3 class="mt-2 text-xl font-black leading-snug text-gray-900">
+                  {item.title}
+                </h3>
+
+                <p class="mt-5 text-xl font-black text-blue-600">
+                  {item.result}
+                </p>
+
+                <p class="mt-3 text-sm leading-7 text-gray-500">
+                  {item.description}
+                </p>
+              </div>
+
+              {item.featured && (
+                <p class="mt-6 border-t border-gray-100 pt-4 text-xs font-black tracking-widest text-blue-600">
+                  FEATURED RESULT
+                </p>
+              )}
+
+              {item.instagramUrl && (
+  <div class="mt-6 border-t border-gray-100 pt-4">
+    <InstagramEmbed url={item.instagramUrl} />
+  </div>
+)}
+
+            </article>
+          );
+        })}
+
+      </div>
+
+      <div id="result-no-results" class="hidden py-20 text-center">
+        <p class="text-xl font-black text-gray-900">
+          該当する実績がありません。
+        </p>
+        <p class="mt-3 text-sm text-gray-500">
+          条件を変更して、もう一度検索してみてください。
+        </p>
+      </div>
+
     </section>
   </main>
 </Layout>
+
+<script>
+  const searchInput = document.querySelector<HTMLInputElement>('#result-search');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.result-card'));
+  const count = document.querySelector<HTMLElement>('#result-count');
+  const noResults = document.querySelector<HTMLElement>('#result-no-results');
+
+  let selectedYear = 'all';
+  let selectedCategory = 'all';
+
+  const updateFilters = () => {
+    const keyword = searchInput?.value.trim().toLowerCase() ?? '';
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+      const matchesYear =
+        selectedYear === 'all' || card.dataset.year === selectedYear;
+
+      const matchesCategory =
+        selectedCategory === 'all' ||
+        card.dataset.category === selectedCategory;
+
+      const matchesKeyword =
+        (card.dataset.search ?? '').toLowerCase().includes(keyword);
+
+      const visible = matchesYear && matchesCategory && matchesKeyword;
+
+      card.classList.toggle('hidden', !visible);
+
+      if (visible) visibleCount++;
+    });
+
+    if (count) count.textContent = String(visibleCount);
+    noResults?.classList.toggle('hidden', visibleCount !== 0);
+  };
+
+  const setupButtons = (
+    selector: string,
+    dataKey: 'year' | 'category',
+    onSelect: (value: string) => void
+  ) => {
+    const buttons = document.querySelectorAll<HTMLButtonElement>(selector);
+
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        const value = button.dataset[dataKey] ?? 'all';
+        onSelect(value);
+
+        buttons.forEach(item => {
+          const active = item === button;
+
+          item.setAttribute('aria-pressed', String(active));
+          item.classList.toggle('bg-blue-600', active);
+          item.classList.toggle('!text-white', active);
+          item.classList.toggle('bg-white', !active);
+          item.classList.toggle('text-gray-700', !active);
+        });
+
+        updateFilters();
+      });
+    });
+  };
+
+  setupButtons('#result-years button', 'year', value => {
+    selectedYear = value;
+  });
+
+  setupButtons('#result-categories button', 'category', value => {
+    selectedCategory = value;
+  });
+
+  searchInput?.addEventListener('input', updateFilters);
+</script>

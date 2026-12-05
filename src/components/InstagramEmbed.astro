@@ -1,0 +1,41 @@
+
+---
+interface Props {
+  url: string;
+}
+
+const { url } = Astro.props;
+---
+
+<div class="instagram-embed my-6 w-full min-w-0 overflow-hidden">
+  <blockquote
+    class="instagram-media"
+    data-instgrm-permalink={url}
+    data-instgrm-version="14"
+    style="background:#fff; border:0; border-radius:8px; margin:0 auto; max-width:540px; min-width:0; padding:0; width:100%;"
+  >
+    <div class="p-5 text-center">
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-bold text-blue-600"
+      >
+        Instagramで投稿を見る ↗
+      </a>
+    </div>
+  </blockquote>
+
+  <div class="mt-3 text-center">
+<a
+  href={url}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="inline-flex items-center justify-center rounded-full bg-blue-600 px-5 py-3 text-sm font-bold !text-white transition hover:bg-blue-700 hover:!text-white"
+>
+  Instagramで開く ↗
+</a>
+  </div>
+</div>
+
+<script async src="https://www.instagram.com/embed.js"></script>

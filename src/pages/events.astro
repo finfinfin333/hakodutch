@@ -2,7 +2,32 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
+import InstagramEmbed from '../components/InstagramEmbed.astro';
 import { events } from '../data/events';
+
+const getEventType = (category: string) => {
+  const value = category.toUpperCase();
+
+  if (value.includes('BATTLE')) return 'イベント';
+  if (value.includes('WORKSHOP')) return 'ワークショップ';
+  if (value.includes('PERFORMANCE')) return 'イベント';
+  if (value.includes('MEDIA')) return 'メディア';
+
+  return 'イベント';
+};
+
+const sortedEvents = [...events].sort((a, b) =>
+  b.date.localeCompare(a.date)
+);
+
+const years = [...new Set(events.map(item => item.date.slice(0, 4)))]
+  .sort((a, b) => b.localeCompare(a));
+
+const categories = [
+  'イベント',
+  'ワークショップ',
+  'メディア',
+];
 ---
 
 <Layout title="EVENTS | HAKODUTCH">
@@ -15,72 +40,250 @@ import { events } from '../data/events';
     />
 
     <section class="section container">
+
       <div class="mb-12">
-        <p class="text-blue-600 font-bold tracking-widest text-sm">
+        <p class="text-sm font-bold tracking-widest text-blue-600">
           HAKODUTCH ACTIVITIES
         </p>
-        <h2 class="text-3xl md:text-5xl font-black mt-3">
+        <h2 class="mt-3 text-3xl font-black md:text-5xl">
           EVENTS & ACTIVITIES
         </h2>
-        <p class="text-gray-500 mt-4">
-          大会・イベント・ワークショップなどの活動情報。
+        <p class="mt-4 text-gray-500">
+          大会・ワークショップ・出演・メディアなど、HakoDutchの活動記録。
         </p>
       </div>
 
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[...events]
-          .sort((a, b) => b.date.localeCompare(a.date))
-          .map((item) => (          
-            <article class="border border-gray-200 p-8">
-            <p class="text-blue-600 text-sm font-bold tracking-widest">
-              {item.date}
-            </p>
-                        {item.image && (
-              <img
-              　src={item.image}
-              　alt={item.title}
-              　class="w-full aspect-video object-cover mt-6"
-              　loading="lazy"
-              />
-            )}
+      <!-- SEARCH & FILTER -->
+      <div class="mb-10 rounded-3xl bg-[#f2f8ff] p-6 md:p-8">
 
-            <div class="mt-6">
-              <p class="text-sm text-gray-500 font-bold">
-                {item.category}
-              </p>
+        <div class="mb-7">
+          <label
+            for="event-search"
+            class="mb-3 block text-sm font-black text-gray-900"
+          >
+            KEYWORD SEARCH
+          </label>
+          <input
+            id="event-search"
+            type="search"
+            placeholder="イベント名・開催地・内容などで検索"
+            class="w-full rounded-xl border border-blue-100 bg-white px-5 py-4 text-sm text-gray-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+          />
+        </div>
 
-              <h3 class="text-2xl font-black mt-2">
-                {item.title}
-              </h3>
+        <div class="mb-7">
+          <p class="mb-3 text-sm font-black text-gray-900">YEAR / 年別</p>
+          <div class="flex flex-wrap gap-2" id="event-years">
+            <button
+              type="button"
+              data-year="all"
+              aria-pressed="true"
+              class="filter-button rounded-full bg-blue-600 px-5 py-2 text-sm font-bold !text-white"
+            >
+              ALL
+            </button>
 
-              <p class="text-gray-600 mt-4">
-                {item.location}
-              </p>
+            {years.map(year => (
+              <button
+                type="button"
+                data-year={year}
+                aria-pressed="false"
+                class="filter-button rounded-full bg-white px-5 py-2 text-sm font-bold text-gray-700 transition hover:bg-blue-100"
+              >
+                {year}
+              </button>
+            ))}
+          </div>
+        </div>
 
-              <p class="text-gray-500 mt-3 leading-relaxed">
-                {item.description}
-              </p>
-            </div>
+        <div>
+          <p class="mb-3 text-sm font-black text-gray-900">CATEGORY / 種類別</p>
+          <div class="flex flex-wrap gap-2" id="event-categories">
+            <button
+              type="button"
+              data-category="all"
+              aria-pressed="true"
+              class="filter-button rounded-full bg-blue-600 px-5 py-2 text-sm font-bold !text-white"
+            >
+              ALL
+            </button>
 
-            <div class="mt-6 flex items-center justify-between">
-              <span class:list={[
-                "text-xs font-bold tracking-widest",
-                item.status === "upcoming"
-                  ? "text-blue-600"
-                  : "text-gray-400"
-              ]}>
-                {item.status === "upcoming" ? "UPCOMING" : "COMPLETED"}
-              </span>
+            {categories.map(category => (
+              <button
+                type="button"
+                data-category={category}
+                aria-pressed="false"
+                class="filter-button rounded-full bg-white px-5 py-2 text-sm font-bold text-gray-700 transition hover:bg-blue-100"
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+        </div>
 
-              {item.featured && (
-                <span class="text-blue-600 text-xs font-bold tracking-widest">
-                  FEATURED
-                </span>
-              )}
-            </div>
-          </article>
-        ))}
       </div>
+
+      <!-- COUNT -->
+      <div class="mb-6 flex items-center justify-between">
+        <p class="text-sm font-bold text-gray-500">ACTIVITIES</p>
+        <p class="text-sm font-bold text-blue-600">
+          <span id="event-count">{events.length}</span> RECORDS
+        </p>
+      </div>
+
+      <!-- EVENT CARDS -->
+      <div id="event-list" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+        {sortedEvents.map(item => {
+          const year = item.date.slice(0, 4);
+          const type = getEventType(item.category);
+
+          return (
+            <article
+              data-year={year}
+              data-category={type}
+              data-search={`${item.title} ${item.category} ${item.location} ${item.description} ${year} ${type}`}
+              class="event-card flex flex-col border border-gray-200 bg-white p-7 transition duration-300 hover:-translate-y-1 hover:shadow-lg md:p-8"
+            >
+
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="text-sm font-bold tracking-wider text-blue-600">
+                  {item.date}
+                </p>
+                <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">
+                  {type}
+                </span>
+              </div>
+
+              <div class="mt-6 flex-1">
+                <p class="text-sm font-bold text-gray-500">
+                  {item.category}
+                </p>
+
+                <h3 class="mt-2 text-2xl font-black text-gray-900">
+                  {item.title}
+                </h3>
+
+                <p class="mt-4 text-sm font-bold text-gray-600">
+                  {item.location}
+                </p>
+
+                <p class="mt-3 text-sm leading-relaxed text-gray-500">
+                  {item.description}
+                </p>
+              </div>
+
+              <div class="mt-6 flex items-center justify-between border-t border-gray-100 pt-4">
+                <span class:list={[
+                  "text-xs font-bold tracking-widest",
+                  item.status === "upcoming"
+                    ? "text-blue-600"
+                    : "text-gray-400"
+                ]}>
+                  {item.status === "upcoming" ? "UPCOMING" : "COMPLETED"}
+                </span>
+
+                {item.featured && (
+                  <span class="text-xs font-bold tracking-widest text-blue-600">
+                    FEATURED
+                  </span>
+                )}
+              </div>
+
+              {item.instagramUrl && (
+  <div class="mt-6 border-t border-gray-100 pt-4">
+    <InstagramEmbed url={item.instagramUrl} />
+  </div>
+)}
+
+            </article>
+          );
+        })}
+
+      </div>
+
+      <div id="event-no-results" class="hidden py-20 text-center">
+        <p class="text-xl font-black text-gray-900">
+          該当するイベントがありません。
+        </p>
+        <p class="mt-3 text-sm text-gray-500">
+          条件を変更して、もう一度検索してみてください。
+        </p>
+      </div>
+
     </section>
   </main>
 </Layout>
+
+<script>
+  const searchInput = document.querySelector<HTMLInputElement>('#event-search');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.event-card'));
+  const count = document.querySelector<HTMLElement>('#event-count');
+  const noResults = document.querySelector<HTMLElement>('#event-no-results');
+
+  let selectedYear = 'all';
+  let selectedCategory = 'all';
+
+  const updateFilters = () => {
+    const keyword = searchInput?.value.trim().toLowerCase() ?? '';
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+      const matchesYear =
+        selectedYear === 'all' || card.dataset.year === selectedYear;
+
+      const matchesCategory =
+        selectedCategory === 'all' ||
+        card.dataset.category === selectedCategory;
+
+      const matchesKeyword =
+        (card.dataset.search ?? '').toLowerCase().includes(keyword);
+
+      const visible = matchesYear && matchesCategory && matchesKeyword;
+
+      card.classList.toggle('hidden', !visible);
+
+      if (visible) visibleCount++;
+    });
+
+    if (count) count.textContent = String(visibleCount);
+    noResults?.classList.toggle('hidden', visibleCount !== 0);
+  };
+
+  const setupButtons = (
+    selector: string,
+    dataKey: 'year' | 'category',
+    onSelect: (value: string) => void
+  ) => {
+    const buttons = document.querySelectorAll<HTMLButtonElement>(selector);
+
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        const value = button.dataset[dataKey] ?? 'all';
+        onSelect(value);
+
+        buttons.forEach(item => {
+          const active = item === button;
+
+          item.setAttribute('aria-pressed', String(active));
+          item.classList.toggle('bg-blue-600', active);
+          item.classList.toggle('!text-white', active);
+          item.classList.toggle('bg-white', !active);
+          item.classList.toggle('text-gray-700', !active);
+        });
+
+        updateFilters();
+      });
+    });
+  };
+
+  setupButtons('#event-years button', 'year', value => {
+    selectedYear = value;
+  });
+
+  setupButtons('#event-categories button', 'category', value => {
+    selectedCategory = value;
+  });
+
+  searchInput?.addEventListener('input', updateFilters);
+</script>
