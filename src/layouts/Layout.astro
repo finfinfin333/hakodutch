@@ -55,6 +55,38 @@ const ogImage = new URL(image, siteUrl).toString();
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SportsOrganization",
+  "name": "HakoDutch",
+  "alternateName": "ハコダッチ",
+  "url": "https://hakodutch.hakodutch.workers.dev/",
+  "description": "函館市・北斗市・七飯町を中心に活動するダブルダッチスクール。初心者から楽しく挑戦できる環境を大切にしています。",
+  "email": "hakodutch@gmail.com",
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "函館市"
+    },
+    {
+      "@type": "City",
+      "name": "北斗市"
+    },
+    {
+      "@type": "Place",
+      "name": "七飯町"
+    }
+  ],
+  "sameAs": [
+    "https://www.instagram.com/hakodate_doubledutch/"
+  ],
+  "sport": "Double Dutch"
+}
+</script>
+
   </head>
 
   <body>
