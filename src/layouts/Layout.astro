@@ -1,3 +1,4 @@
+
 ---
 import '../styles/global.css';
 import Header from '../components/Header.astro';
@@ -6,12 +7,20 @@ import Footer from '../components/Footer.astro';
 interface Props {
   title?: string;
   description?: string;
+  image?: string;
+  noindex?: boolean;
 }
 
 const {
-  title = 'HAKODUTCH | DOUBLE DUTCH CULTURE',
-  description = '函館から、ダブルダッチの新しい可能性へ。'
+  title = '函館のダブルダッチ教室 HakoDutch',
+  description = '函館市・北斗市・七飯町でダブルダッチを始めよう！初心者も大歓迎。HakoDutchは子どもたちの挑戦と楽しさを大切にするダブルダッチ教室です。',
+  image = '/hakodutch-logo.jpg',
+  noindex = false
 } = Astro.props;
+
+const siteUrl = 'https://hakodutch.hakodutch.workers.dev';
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
+const ogImage = new URL(image, siteUrl).toString();
 ---
 
 <!doctype html>
@@ -19,11 +28,33 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={description} />
-    <meta name="theme-color" content="#111111" />
-    <link rel="icon" type="image/png" href="/hakodutch-logo.jpg" />
+
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/png" href="/hakodutch-logo.jpg" />
+
+    <meta name="theme-color" content="#111111" />
+
+    <!-- Google Search Console -->
     <meta name="google-site-verification" content="pXyz4lTqRp2SFijFKDFdPT_ghqqtiuE0EWCvrZI2Q5c" />
+
+    <!-- OGP -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HakoDutch" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="ja_JP" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
   </head>
 
   <body>
@@ -33,11 +64,11 @@ const {
 
     <!-- 固定お問い合わせボタン -->
     <a
-  href="/contact"
-  class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-4 text-base font-bold !text-white shadow-lg transition hover:bg-blue-700"
->
-  お問い合わせはこちら
-  <span aria-hidden="true">↗</span>
-</a>
+      href="/contact"
+      class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-4 text-base font-bold !text-white shadow-lg transition hover:bg-blue-700"
+    >
+      お問い合わせはこちら
+      <span aria-hidden="true">↗</span>
+    </a>
   </body>
 </html>
